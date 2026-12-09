@@ -15,15 +15,16 @@ module tt_um_SpoonTooBig_DFF (
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             q <= 1'b0;
-            qnot <= !q;
         end else if (ena) begin
             q <= d;
-            qnot <= !q;
         end
     end
 
-    assign uo_out[0]   = q;
-    assign uo_out[7:2] = 7'b000000;
+    wire qnot = ~q;
+
+    assign uo_out[0] = q;
+    assign uo_out[1] = qnot;
+    assign uo_out[7:2] = 6'b000000;
 
     assign uio_out = 8'b00000000;
     assign uio_oe  = 8'b00000000;
