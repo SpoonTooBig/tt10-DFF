@@ -15,8 +15,10 @@ module tt_um_SpoonTooBig_DFF (
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             q <= 1'b0;
+            qnot <= !q;
         end else if (ena) begin
             q <= d;
+            qnot <= !q;
         end
     end
 
