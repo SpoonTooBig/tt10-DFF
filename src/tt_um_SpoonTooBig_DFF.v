@@ -22,8 +22,8 @@ module tt_um_SpoonTooBig_DFF (
 
     wire qnot = ~q;
 
-    assign uo_out[0] = q;
-    assign uo_out[1] = qnot;
+    assign uo_out[0]   = q;
+    assign uo_out[1]   = qnot;
     assign uo_out[7:2] = 6'b000000;
 
     assign uio_out = 8'b00000000;
