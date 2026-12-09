@@ -9,7 +9,7 @@ module tt_um_SpoonTooBig_DFF (
     input  wire       rst_n     // reset_n - low to reset
 );
 
-  wire d = ui_in[0];
+    wire d = ui_in[0];
     reg  q;
 
     always @(posedge clk or negedge rst_n) begin
@@ -23,7 +23,7 @@ module tt_um_SpoonTooBig_DFF (
     end
 
     assign uo_out[0]   = q;
-    assign uo_out[7:1] = 7'b0000000;
+    assign uo_out[7:2] = 7'b000000;
 
     assign uio_out = 8'b00000000;
     assign uio_oe  = 8'b00000000;
